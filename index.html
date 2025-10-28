@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>導航、溝通與防護全方位聲控導盲系統</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f8fafc; --card:#ffffff; --muted:#64748b; --accent:#0284c7;
+  }
+  *{box-sizing:border-box}
+  body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:#0f172a;margin:0;line-height:1.7}
+  .wrap{max-width:1100px;margin:36px auto;padding:20px}
+  header{display:flex;align-items:center;gap:16px;padding:22px;border-radius:12px;background:linear-gradient(90deg,#93c5fd,#bae6fd);box-shadow:0 8px 30px rgba(2,6,23,0.06)}
+  .brand{font-weight:800;font-size:20px;color:#012;letter-spacing:0.4px}
+  .lead{color:#04233b;opacity:0.95;margin-top:6px}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .pill{background:#fff;padding:8px 12px;border-radius:999px;font-weight:700;color:var(--accent);border:1px solid rgba(2,6,23,0.04);text-decoration:none}
+  .hero{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:20px}
+  .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 8px 24px rgba(2,6,23,0.04);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(2,6,23,0.08)}
+  h2{color:var(--accent);margin:0 0 10px 0}
+  .muted{color:var(--muted)}
+  .toc{display:flex;flex-direction:column;gap:8px}
+  .toc a{color:#0b2d44;text-decoration:none;padding:8px;border-radius:8px;}
+  main{margin-top:20px;display:flex;flex-direction:column;gap:18px}
+  section{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.03);opacity:0;transform:translateY(18px);transition:all .6s ease}
+  section.visible{opacity:1;transform:none}
+  .sub{margin-left:8px;color:var(--muted);font-size:14px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  pre{white-space:pre-wrap;background:#f1f5f9;padding:12px;border-radius:8px;border:1px solid #e2e8f0;font-size:13px;color:#0b2540}
+  footer{margin-top:26px;padding:18px;text-align:center;color:var(--muted);font-size:14px}
+  @media(max-width:960px){.hero{grid-template-columns:1fr} .toc{flex-direction:row;flex-wrap:wrap} .grid-2{grid-template-columns:1fr}}
+  /* small utilities */
+  .k{font-weight:800;color:#0b2540}
+  .meta{font-size:13px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">導航、溝通與防護 — 全方位聲控導盲系統</div>
+      <div class="lead">整合導盲杖、超音波避障、語音導航與溝通板的完整研究與實作說明。</div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div class="k">作品說明書</div>
+      <div class="meta">國中組 • 生活與應用科學</div>
+    </div>
+  </header>
+
+  <nav style="margin-top:12px">
+    <a class="pill" href="#summary">摘要</a>
+    <a class="pill" href="#intro">前言</a>
+    <a class="pill" href="#purpose">研究目的</a>
+    <a class="pill" href="#equipment">設備與器材</a>
+    <a class="pill" href="#method">研究方法</a>
+    <a class="pill" href="#result">研究結果</a>
+    <a class="pill" href="#discussion">討論</a>
+    <a class="pill" href="#conclusion">結論</a>
+    <a class="pill" href="#refs">參考文獻</a>
+  </nav>
+
+  <div class="hero">
+    <div class="card">
+      <h2 id="summary">摘要</h2>
+      <p class="muted">本研究旨在製作一款導航、溝通與防護全方位聲控導盲系統，系統整合在手機以方便視障者隨身攜帶與使用。系統包含避障、語音導航、雨傘與導盲杖卡榫、藍牙連接、備忘錄等功能。避障設計採 HC-SR04 超音波感測器與蜂鳴器，感測器裝在導盲杖尾端 40 公分處，可偵測前方約 175 公分的障礙物；系統亦以 App Inventor 開發手機應用，並搭配 Arduino 與藍牙模組回傳感測資料。</p>
+      <div class="meta">（內容來源：作品說明書）</div>
+    </div>
+
+    <aside class="card" style="height:100%">
+      <h3>快速目錄</h3>
+      <div class="toc">
+        <a href="#intro">前言 / 研究動機</a>
+        <a href="#purpose">研究目的</a>
+        <a href="#equipment">研究設備</a>
+        <a href="#method">研究方法</a>
+        <a href="#result">研究結果</a>
+      </div>
+      <div style="margin-top:12px">
+        <div class="meta">下載</div>
+        <div style="margin-top:8px"><a class="pill" href="#download" id="downloadBtn">下載 index.html</a></div>
+      </div>
+    </aside>
+  </div>
+
+  <main id="main">
+    <section id="intro">
+      <h2>前言</h2>
+      <p>視障者在日常生活中面臨許多行動與溝通上的挑戰。傳統導盲杖只能提供觸覺回饋，且在雨天需一手持傘、一手持杖，增加不便與風險。本研究希望設計一款整合導盲杖、超音波避障、語音導航與溝通板的系統，改善視障者在行走、溝通與惡劣天氣下的使用體驗。</p>
+      <div class="sub">研究動機與背景詳見說明書。</div>
+    </section>
+
+    <section id="purpose">
+      <h2>研究目的</h2>
+      <ul>
+        <li>探究視障者使用導盲杖與手機輔助軟體之需求。</li>
+        <li>設計導盲杖與雨傘結合的卡榫裝置（3D 列印）。</li>
+        <li>整合避障、語音溝通等感測器技術（超音波、蜂鳴器、藍牙）。</li>
+        <li>開發適合視障者使用的語音輸入手機系統（App Inventor）。li>
+        <li>實現感測器與手機多功能整合的導盲系統。</li>
+      </ul>
+    </section>
+
+    <section id="equipment">
+      <h2>研究設備與器材</h2>
+      <div class="grid-2">
+        <div>
+          <h3>軟體</h3>
+          <ul class="muted">
+            <li>App Inventor（手機應用開發）</li>
+            <li>ArduBlockly / BlocklyDuino（感測器與 MCU 程式設計）</li>
+            <li>3D 設計軟體（123D Design）與雷切機/3D 列印</li>
+          </ul>
+        </div>
+        <div>
+          <h3>硬體</h3>
+          <ul class="muted">
+            <li>HC-SR04 超音波感測器（量測範圍 2cm–400cm）</li>
+            <li>蜂鳴器（發出避障警示音）</li>
+            <li>藍牙模組（與手機連線）</li>
+            <li>3.5 吋 TFT-LCD 或其他顯示模組（原本設想用 OLED）</li>
+            <li>導盲杖、雨傘、3D 列印卡榫、保護盒</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sub">備註：部分顯示模組在實作時遭遇中文字顯示問題，最終改以手機 App 顯示文字。</div>
+    </section>
+
+    <section id="method">
+      <h2>研究方法 / 實作流程</h2>
+      <ol>
+        <li>訪談視障者與巡迴老師，收集導盲杖使用心得與需求。</li>
+        <li>設計並製作導盲杖與雨傘結合的卡榫（多代改良，見下）。</li>
+        <li>探討超音波感測器的安裝位置與偵測範圍，撰寫避障程式（ArduBlockly / Arduino IDE）。</li>
+        <li>以 App Inventor 開發手機應用，實作語音導航、報時、報溫、備忘錄、語音溝通板等功能，並透過藍牙接收感測器資料。</li>
+        <li>進行行走速率與反應時間實驗，設定偵測半徑並評估系統反應。</li>
+      </ol>
+
+      <h3>卡榫版本演進</h3>
+      <p class="muted">第一代需要拆握把，使用不便；第二代可直接嵌入但對細握把穩定性不足；第三代加入螺絲穩定度但內徑不足；第四代改善拆裝與穩定性，為目前推薦版本。</p>
+
+      <h3>感測器位置與偵測範圍</h3>
+      <p>超音波感測器安裝於導盲杖尾端 40 公分處，考量握把、杖長與使用者身高後，最終偵測可達前方 175 公分，能提前提醒使用者避免碰撞。</p>
+    </section>
+
+    <section id="implementation">
+      <h2>程式設計與藍牙通訊</h2>
+      <p>避障系統使用超音波讀取距離，根據距離區間觸發不同的蜂鳴頻率或聲音提示。感測器資料以藍牙傳送至手機，手機 App 接收後以語音或文字提示使用者。</p>
+      <pre>偵測流程（簡化）：
+1. HC-SR04 觸發並量測回波時間
+2. 計算距離（cm）
+3. 若距離 &lt; warning_threshold → 觸發蜂鳴器 / 傳送警示至手機
+4. 手機用語音播報或顯示距離資訊
+</pre>
+      <div class="sub">備註：導航功能使用 Activity 呼叫 Google Maps 以進入導航模式，App Inventor 的 WebViewer 無法直接啟動導航語音。</div>
+    </section>
+
+    <section id="result">
+      <h2>研究結果</h2>
+      <ul>
+        <li><strong>避障系統：</strong>超音波感測器與蜂鳴器能有效提醒 175 公分內的障礙物。</li>
+        <li><strong>卡榫設計：</strong>3D 列印卡榫成功將導盲杖與雨傘結合，有助於雨天使用。</li>
+        <li><strong>輔助手機應用：</strong>App 包含報時、報溫、導航、備忘錄、語音溝通板、藍牙連線等功能，並能顯示感測器回傳數據。</li>
+      </ul>
+      <div class="sub">系統實際畫面與流程在說明書圖示 (圖12 等) 有示範。</div>
+    </section>
+
+    <section id="discussion">
+      <h2>討論</h2>
+      <ol>
+        <li>蜂鳴器啟動後如何停止或控制開關需在硬體與程式協調下解決（加入按鈕或手機指令）。</li>
+        <li>卡榫需適配不同粗細的雨傘，採可調內徑與螺絲固定方式較佳。</li>
+        <li>語音轉文字功能可透過手機端 API 或第三方服務提升辨識準確度。</li>
+        <li>未來可增加上方避障感測器、手杖失手偵測與自動求救功能。</li>
+      </ol>
+    </section>
+
+    <section id="conclusion">
+      <h2>結論</h2>
+      <p>本研究成功整合硬體與手機應用，以提升視障者行走安全與溝通便利性。未來建議加入更多感測面向、強化自動化求救機制並進行更多實地測試。</p>
+    </section>
+
+    <section id="refs">
+      <h2>參考文獻</h2>
+      <ul>
+        <li>呂佳樺、王健全（2023）。基於物聯網的公車站牌導盲系統及其方法。臺灣專利 TW202322065A。</li>
+        <li>相關科展與期刊資料（作品說明書內文）。</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    本網站由作品說明書自動轉換製作。如需原始說明書或要我替你上傳到 GitHub Pages，我可以協助（請提供 GitHub 帳號或給我上傳許可）。
+  </footer>
+</div>
+
+<script>
+// simple scroll animation using IntersectionObserver
+const sections = document.querySelectorAll('section');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+}, {threshold: 0.12});
+
+sections.forEach(s => io.observe(s));
+
+// download index.html button
+document.getElementById('downloadBtn').addEventListener('click', function(e){
+  e.preventDefault();
+  const content = '<!doctype html>\n' + document.documentElement.innerHTML.split('<body>')[1].split('</body>')[0] + '\n</body></html>';
+  const blob = new Blob([content], {type: 'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'index.html'; document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+</script>
+</body>
+</html>
